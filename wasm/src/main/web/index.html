@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FractalMaker WASM demo</title>
+    <style>
+        body { font: 16px system-ui, sans-serif; margin: 2rem auto; max-width: 860px; padding: 0 1rem; }
+        form { align-items: end; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        label { display: grid; gap: 0.25rem; }
+        input { font: inherit; padding: 0.35rem; }
+        #equation { min-width: min(28rem, 80vw); }
+        canvas { display: block; image-rendering: pixelated; margin-top: 1rem; max-width: 100%; }
+        #error { color: #b00020; }
+    </style>
+</head>
+<body>
+    <h1>FractalMaker</h1>
+    <form id="controls">
+        <label>Equation
+            <input id="equation" value="cos(x)-sin(x)&gt;=sqrt(tan(y))" required>
+        </label>
+        <label>Width
+            <input id="width" type="number" min="1" max="4096" value="600" required>
+        </label>
+        <label>Height
+            <input id="height" type="number" min="1" max="4096" value="400" required>
+        </label>
+        <label>Seed
+            <input id="seed" type="number" value="1" required>
+        </label>
+        <button type="submit">Render</button>
+    </form>
+    <p id="error" role="status"></p>
+    <canvas id="canvas"></canvas>
+    <script src="wasm-gc/fractal.wasm-runtime.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

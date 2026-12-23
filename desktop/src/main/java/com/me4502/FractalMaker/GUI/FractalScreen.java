@@ -22,10 +22,9 @@ import org.lwjgl.opengl.GL11;
 import com.me4502.FractalMaker.FractalMaker;
 import com.me4502.FractalMaker.expression.Expression;
 import com.me4502.MAPL.MAPL;
-import com.me4502.MAPL.GUI.Screens.MAPLScreen;
 import com.me4502.MAPL.slick.SlickMAPL;
 
-public class FractalScreen extends MAPLScreen {
+public class FractalScreen {
 
 	int index;
 	StringBuilder formula = new StringBuilder();
@@ -50,7 +49,6 @@ public class FractalScreen extends MAPLScreen {
 
 	Random rand;
 
-	@Override
 	public void init() {
 
 		hasFractalChanged = false;
@@ -79,7 +77,6 @@ public class FractalScreen extends MAPLScreen {
 
 	Boolean[][] values;
 
-	@Override
 	public void render(int x, int y) {
 
 		String toDraw = "";
@@ -89,7 +86,9 @@ public class FractalScreen extends MAPLScreen {
 		temp.append(formula.toString());
 		temp.insert(index, show ? "|" : " ");
 		toDraw = temp.toString();
-		FractalMaker.instance.mainFont.drawCentredFont(getCentreX(), FractalMaker.instance.getWindowHeight() - 20, toDraw, 255, 255, 255, 255);
+		FractalMaker.instance.mainFont.drawCentredFont(
+				FractalMaker.instance.getWindowWidth() / 2,
+				FractalMaker.instance.getWindowHeight() - 20, toDraw, 255, 255, 255, 255);
 		if(hasFractalChanged)
 			init();
 		if(values == null)
@@ -112,12 +111,10 @@ public class FractalScreen extends MAPLScreen {
 		MAPL.inst().getRenderer().setTextureState(true);
 	}
 
-	@Override
 	public void update() {
 		timer++;
 	}
 
-	@Override
 	public void onKeyPress(int key, char character) {
 
 		if(Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) && key == Keyboard.KEY_S) {
@@ -194,11 +191,6 @@ public class FractalScreen extends MAPLScreen {
 		else
 			return;
 		hasFractalChanged = true;
-	}
-
-	@Override
-	public void onMouseClick(int x, int y, int button) {
-
 	}
 
 	public static final String allowedChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890*/()><=-+.^;%&|!~?: ";
